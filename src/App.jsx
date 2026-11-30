@@ -3,6 +3,7 @@ import { Routes, Route, useNavigate, useLocation } from "react-router";
 import { ROUTES } from "@/constants";
 import { ROLES, ProtectedRoute, logout, getCurrentUser } from "@/features/auth";
 import { Header } from "@/components/layout";
+import { BackToTop } from "@/components/BackToTop";
 import { HomePage } from "@/pages/home/HomePage";
 import { LoginPage } from "@/pages/auth";
 import { RegisterPage } from "@/pages/register";
@@ -63,6 +64,8 @@ export default function App() {
         <Route path={ROUTES.FORBIDDEN} element={<ForbiddenPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      {(location.pathname === ROUTES.HOME ||
+        location.pathname === ROUTES.PRODUCTS) && <BackToTop />}
     </>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import logo from "../../assets/images/logoNH.png";
 import human from "../../assets/images/human.png";
+import openMenuIcon from "../../assets/images/openmenu.png";
 import { Link } from "react-router";
 import { ROUTES } from "@/constants";
 import { ROLES } from "@/features/auth";
@@ -13,7 +14,7 @@ export function Header({ user, onLogout }) {
     user?.role === ROLES.ADMIN ? ROUTES.ADMIN : ROUTES.PROFILE;
 
   return (
-    <header className="w-full bg-[#41e9e1] border-t-4 border-[#3B2923]">
+    <header className="w-full bg-white border-t-4 border-[#3B2923]">
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 py-2 px-4">
         <div className="flex shrink-0 items-center gap-2">
           <img
@@ -40,11 +41,12 @@ export function Header({ user, onLogout }) {
           className="flex h-10 w-10 items-center justify-center rounded border border-[#6A0205] text-[#6A0205] xl:hidden"
         >
           <span className="sr-only">Menu</span>
-          <span className="flex w-5 flex-col gap-1">
-            <span className="h-0.5 w-full bg-current" />
-            <span className="h-0.5 w-full bg-current" />
-            <span className="h-0.5 w-full bg-current" />
-          </span>
+          <img
+            src={openMenuIcon}
+            alt=""
+            aria-hidden="true"
+            className="h-5 w-5 object-contain"
+          />
         </button>
 
         <div
@@ -91,7 +93,7 @@ export function Header({ user, onLogout }) {
             <Link
               to={ROUTES.RESERVATION}
               onClick={() => setMobileMenuOpen(false)}
-              className="bg-[#941F1A] text-white px-5 py-3 text-xs font-semibold hover:bg-[#6A0205] cursor-pointer transition duration-300"
+              className="bg-[#063b5a] text-white px-5 py-3 text-xs font-semibold hover:bg-[#100f0f] cursor-pointer transition duration-300"
             >
               ĐẶT BÀN NGAY
             </Link>
