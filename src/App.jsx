@@ -4,7 +4,7 @@ import { ROUTES } from "@/constants";
 import { ROLES, ProtectedRoute, logout, getCurrentUser } from "@/features/auth";
 import { Header } from "@/components/layout";
 import { BackToTop } from "@/components/common/Button";
-import { HomePage } from "@/pages/home/HomePage";
+import { HomePage } from "@/pages/home";
 import { LoginPage } from "@/pages/auth";
 import { RegisterPage } from "@/pages/register";
 import { ProfilePage } from "@/pages/profile";
