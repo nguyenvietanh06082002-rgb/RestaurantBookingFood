@@ -3,7 +3,7 @@ import { Routes, Route, useNavigate, useLocation } from "react-router";
 import { ROUTES } from "@/constants";
 import { ROLES, ProtectedRoute, logout, getCurrentUser } from "@/features/auth";
 import { Header } from "@/components/layout";
-import { BackToTop } from "@/components/BackToTop";
+import { BackToTop } from "@/components/common/Button";
 import { HomePage } from "@/pages/home/HomePage";
 import { LoginPage } from "@/pages/auth";
 import { RegisterPage } from "@/pages/register";
@@ -39,10 +39,24 @@ export default function App() {
       <Header user={user} onLogout={handleLogout} />
       <Routes>
         <Route path={ROUTES.HOME} element={<HomePage />} />
-        <Route path={ROUTES.PRODUCTS} element={<ProductsPage />} />
-        <Route path={ROUTES.SPACES} element={<SpacesPage />} />
-        <Route path={ROUTES.RESERVATION} element={<ReservationPage />} />
-        <Route path={ROUTES.PAYMENT} element={<PaymentPage />} />
+        <Route path={ROUTES.PRODUCTS} element={<ProductsPage user={user} />} />
+        <Route path={ROUTES.SPACES} element={<SpacesPage user={user} />} />
+        <Route
+          path={ROUTES.RESERVATION}
+          element={
+            <ProtectedRoute user={user}>
+              <ReservationPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={ROUTES.PAYMENT}
+          element={
+            <ProtectedRoute user={user}>
+              <PaymentPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path={ROUTES.LOGIN} element={<LoginPage onLogin={setUser} />} />
         <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
         <Route

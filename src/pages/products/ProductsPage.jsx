@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { categories } from "../../hooks/data/foods";
 import { addDishToDraft } from "@/features/reservation/reservationDraft";
+import { useLocation, useNavigate } from "react-router";
+import { ROUTES } from "@/constants";
 import findIcon from "../../assets/images/find.png";
 import gridIcon from "../../assets/images/grid.png";
 import listIcon from "../../assets/images/list.png";
@@ -15,10 +17,21 @@ function normalizeVietnamese(value) {
     .trim();
 }
 
-export default function ProductsPage() {
+export default function ProductsPage({ user }) {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [searchTerm, setSearchTerm] = useState("");
   const [viewMode, setViewMode] = useState("grid");
   const normalizedSearchTerm = normalizeVietnamese(searchTerm);
+
+  const handleAddDish = (dish) => {
+    if (!user) {
+      navigate(ROUTES.LOGIN, { state: { from: location } });
+      return;
+    }
+
+    addDishToDraft(dish);
+  };
 
   const filteredCategories = categories
     .map((category) => ({
@@ -133,7 +146,7 @@ export default function ProductsPage() {
                       <button
                         type="button"
                         aria-label={`Thêm ${dish.name} vào đặt bàn`}
-                        onClick={() => addDishToDraft(dish)}
+                        onClick={() => handleAddDish(dish)}
                         className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#6A0205] text-2xl text-white shadow hover:bg-[#8B1E19]"
                       >
                         +

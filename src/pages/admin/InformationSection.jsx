@@ -49,32 +49,6 @@ export function InformationSection() {
     return () => window.removeEventListener("storage", loadInformation);
   }, []);
 
-  const handleDeleteReservation = (reservationId, spaceName) => {
-    const confirmed = window.confirm(
-      `Bạn có chắc muốn xóa đặt bàn tại "${spaceName || "không gian này"}"?`,
-    );
-
-    if (!confirmed) return;
-
-    try {
-      const updatedReservations = getReservations().filter(
-        (reservation) => String(reservation.id) !== String(reservationId),
-      );
-
-      localStorage.setItem(
-        RESERVATIONS_KEY,
-        JSON.stringify(updatedReservations),
-      );
-      setReservations(updatedReservations);
-      setReservationsError("");
-    } catch (error) {
-      console.error("Không thể xóa thông tin đặt bàn.", error);
-      setReservationsError(
-        "Không thể xóa thông tin đặt bàn. Vui lòng thử lại.",
-      );
-    }
-  };
-
   return (
     <section
       aria-labelledby="registered-members-heading"
@@ -185,94 +159,9 @@ export function InformationSection() {
                         className="bg-[#FCFAF8] px-5 py-5 sm:px-7"
                         colSpan={2}
                       >
-                        {memberReservations.length > 0 ? (
-                          <div className="space-y-4">
-                            {memberReservations.map((reservation) => (
-                              <article
-                                key={reservation.id}
-                                className="reservation-card"
-                              >
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <h4 className="font-semibold text-[#352722]">
-                                    {reservation.spaceName ||
-                                      "Không gian chưa xác định"}
-                                  </h4>
-                                  <p
-                                    className={`text-sm font-semibold ${
-                                      reservation.isPaid === true
-                                        ? "text-green-700"
-                                        : reservation.isPaid === false
-                                          ? "text-red-600"
-                                          : "text-[#81756D]"
-                                    }`}
-                                  >
-                                    {reservation.isPaid === true
-                                      ? "Đã thanh toán"
-                                      : reservation.isPaid === false
-                                        ? "Chưa thanh toán"
-                                        : "Chưa cập nhật"}
-                                  </p>
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      handleDeleteReservation(
-                                        reservation.id,
-                                        reservation.spaceName,
-                                      )
-                                    }
-                                    className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
-                                  >
-                                    Xóa đặt bàn
-                                  </button>
-                                </div>
-                                {reservation.spaceImage && (
-                                  <img
-                                    src={reservation.spaceImage}
-                                    alt={
-                                      reservation.spaceName ||
-                                      "Không gian đặt bàn"
-                                    }
-                                    className="reservation-image"
-                                  />
-                                )}
-                                <div className="mt-4">
-                                  <p className="mb-2 text-sm font-semibold text-[#352722]">
-                                    Thực đơn
-                                  </p>
-                                  {reservation.menuItems?.length ? (
-                                    <ul className="reservation-menu">
-                                      {reservation.menuItems.map((item) => (
-                                        <li
-                                          key={item.id || item.name}
-                                          className="flex items-center gap-3 rounded-lg bg-[#FCFAF8] p-2"
-                                        >
-                                          {item.image && (
-                                            <img
-                                              src={item.image}
-                                              alt={item.name}
-                                              className="h-14 w-14 rounded-md object-cover"
-                                            />
-                                          )}
-                                          <span className="text-sm text-[#514740]">
-                                            {item.name}
-                                          </span>
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  ) : (
-                                    <p className="text-sm text-[#81756D]">
-                                      Chưa có món trong thực đơn.
-                                    </p>
-                                  )}
-                                </div>
-                              </article>
-                            ))}
-                          </div>
-                        ) : (
-                          <p className="text-sm text-[#81756D]">
-                            Thành viên này chưa có thông tin đặt bàn.
-                          </p>
-                        )}
+                        <p className="text-sm text-[#81756D]">
+                          Thành viên này chưa có thông tin đặt bàn.
+                        </p>
                       </td>
                     </tr>
                   )}

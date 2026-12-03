@@ -55,7 +55,7 @@ export function Header({ user, onLogout }) {
         >
           <nav className="flex flex-col items-start gap-4 whitespace-nowrap text-sm text-[#49332D] xl:flex-row xl:items-center xl:gap-8">
             <Link
-              to="/"
+              to={ROUTES.HOME}
               onClick={() => setMobileMenuOpen(false)}
               className="shrink-0 whitespace-nowrap cursor-pointer text-[#58413E] font-semibold text-base relative transition duration-300 after:absolute after:left-0 after:bottom-[-6px] after:w-0 after:h-[1px] after:bg-[#58413E] after:transition-all after:duration-300 hover:after:w-full"
             >
@@ -159,7 +159,7 @@ export function Header({ user, onLogout }) {
               <Link
                 to={ROUTES.LOGIN}
                 onClick={() => setMobileMenuOpen(false)}
-                className="bg-[#6A0205] text-white px-4 py-2.5 text-xs font-semibold hover:bg-[#941F1A] transition duration-300 whitespace-nowrap"
+                className="bg-[#6A0205] text-white px-5 py-3 text-xs font-semibold hover:bg-[#100f0f] transition duration-300 whitespace-nowrap"
               >
                 ĐĂNG NHẬP / ĐĂNG KÝ
               </Link>

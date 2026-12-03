@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { ROUTES } from "@/constants";
 import { ROLES } from "../data/users";
 import { login } from "../services/authService";
 import "./LoginForm.css";
 
 export function LoginForm({ onLogin, initialUsername = "" }) {
+  const location = useLocation();
   const navigate = useNavigate();
   const [username, setUsername] = useState(initialUsername);
   const [password, setPassword] = useState("");
@@ -19,7 +20,11 @@ export function LoginForm({ onLogin, initialUsername = "" }) {
     }
 
     onLogin(user);
-    navigate(user.role === ROLES.ADMIN ? ROUTES.ADMIN : ROUTES.PROFILE);
+    const returnTo = location.state?.from?.pathname;
+    const destination =
+      user.role === ROLES.ADMIN ? ROUTES.ADMIN : returnTo || ROUTES.PROFILE;
+
+    navigate(destination, { replace: true });
   };
 
   const handleBack = () => {

@@ -1,1 +1,1 @@
-export {};
+export {BackToTop} from "./BackToTop";

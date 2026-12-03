@@ -47,7 +47,7 @@ export function RegisterPage() {
 
   return (
     <section className="register-page bg-[#fbf3ef] px-[5%] py-8">
-      <div className="register-card mx-auto grid max-w-[1120px] grid-cols-[0.9fr_1.1fr] overflow-hidden rounded-lg bg-white shadow-[0_12px_30px_rgb(40_25_20_/_12%)]">
+      <div className="font-semibold register-card mx-auto grid max-w-[1120px] grid-cols-[0.9fr_1.1fr] overflow-hidden rounded-lg bg-white shadow-[0_12px_30px_rgb(40_25_20_/_12%)]">
         <aside
           className="register-promo flex min-h-[640px] flex-col justify-between p-12 text-white"
           style={{
@@ -59,7 +59,7 @@ export function RegisterPage() {
             PARTY BOYS
           </span>
           <div>
-            <h1 className="mb-5 max-w-[470px] font-[Georgia,_'Times_New_Roman',_serif] text-[clamp(32px,4vw,48px)] font-normal leading-[1.2]">
+            <h1 className="mb-5 max-w-[470px] text-[clamp(32px,4vw,48px)] font-normal leading-[1.2]">
               Cùng bạn bè và gia đình tụ tập
             </h1>
             <p className="max-w-[420px] text-[14px] leading-[1.7] text-[#e7ddd3]">

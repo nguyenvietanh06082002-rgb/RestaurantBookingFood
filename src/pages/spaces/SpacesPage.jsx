@@ -2,6 +2,8 @@ import banquetHall from "../../assets/images/banquet-hall.png";
 import bar from "../../assets/images/bar.png";
 import cool from "../../assets/images/cool.png";
 import { selectSpaceInDraft } from "@/features/reservation/reservationDraft";
+import { useLocation, useNavigate } from "react-router";
+import { ROUTES } from "@/constants";
 import "./SpacesPage.css";
 
 const spaces = [
@@ -27,7 +29,19 @@ const spaces = [
   },
 ];
 
-export default function SpacesPage() {
+export default function SpacesPage({ user }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleSelectSpace = (space) => {
+    if (!user) {
+      navigate(ROUTES.LOGIN, { state: { from: location } });
+      return;
+    }
+
+    selectSpaceInDraft(space);
+  };
+  
   return (
     <main className="spaces-page min-h-screen bg-[#FFF8F4]">
       <div className="mx-auto max-w-7xl">
@@ -64,7 +78,7 @@ export default function SpacesPage() {
                 <button
                   type="button"
                   aria-label={`Chọn không gian ${space.name}`}
-                  onClick={() => selectSpaceInDraft(space)}
+                  onClick={() => handleSelectSpace(space)}
                   className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#6A0205] text-2xl text-white shadow hover:bg-[#8B1E19]"
                 >
                   +
