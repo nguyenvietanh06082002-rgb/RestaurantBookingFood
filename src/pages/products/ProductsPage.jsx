@@ -49,7 +49,7 @@ export default function ProductsPage({ user }) {
           <p className="mb-2 text-sm uppercase tracking-widest text-[#7D562D]">
             Party Boys
           </p>
-          <h1 className="products-title font-serif text-[#6A0205]">Thực đơn</h1>
+          <h1 className="products-title font-semibold text-[#6A0205]">Thực đơn</h1>
           <p className="mx-auto mt-3 max-w-2xl text-[#58413E]">
             Khám phá các món ăn và đồ uống của nhà hàng.
           </p>
@@ -124,7 +124,7 @@ export default function ProductsPage({ user }) {
 
         {filteredCategories.map((category) => (
           <section key={category.id} className="mb-12">
-            <h2 className="mb-5 border-b border-[#E9E1DC] pb-3 font-serif text-2xl text-[#6A0205]">
+            <h2 className="mb-5 border-b border-[#E9E1DC] pb-3 font-semibold text-2xl text-[#6A0205]">
               {category.name}
             </h2>
 

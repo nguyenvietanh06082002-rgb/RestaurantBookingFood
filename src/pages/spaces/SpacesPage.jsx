@@ -50,7 +50,7 @@ export default function SpacesPage({ user }) {
             Party Boys
           </p>
 
-          <h1 className="spaces-title font-serif text-[#6A0205]">
+          <h1 className="spaces-title font-semibold text-[#6A0205]">
             Không gian nhà hàng
           </h1>
 
@@ -85,7 +85,7 @@ export default function SpacesPage({ user }) {
                 </button>
               </div>
               <div className="p-5">
-                <h2 className="font-serif text-2xl text-[#6A0205]">
+                <h2 className="font-semibold text-2xl text-[#6A0205]">
                   {space.name}
                 </h2>
 

@@ -5,6 +5,9 @@ import { ROLES, ProtectedRoute, logout, getCurrentUser } from "@/features/auth";
 import { Header } from "@/components/layout";
 import { BackToTop } from "@/components/common/Button";
 import { HomePage } from "@/pages/home";
+import { AboutPage } from "@/pages/about";
+import { ReviewsPage } from "@/pages/reviews";
+import { NewsPage } from "@/pages/news";
 import { LoginPage } from "@/pages/auth";
 import { RegisterPage } from "@/pages/register";
 import { ProfilePage } from "@/pages/profile";
@@ -39,6 +42,7 @@ export default function App() {
       <Header user={user} onLogout={handleLogout} />
       <Routes>
         <Route path={ROUTES.HOME} element={<HomePage />} />
+        <Route path={ROUTES.ABOUT} element={<AboutPage />} />
         <Route path={ROUTES.PRODUCTS} element={<ProductsPage user={user} />} />
         <Route path={ROUTES.SPACES} element={<SpacesPage user={user} />} />
         <Route
@@ -57,6 +61,8 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route path={ROUTES.REVIEWS} element={<ReviewsPage />} />
+        <Route path={ROUTES.NEWS} element={<NewsPage />} />
         <Route path={ROUTES.LOGIN} element={<LoginPage onLogin={setUser} />} />
         <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
         <Route

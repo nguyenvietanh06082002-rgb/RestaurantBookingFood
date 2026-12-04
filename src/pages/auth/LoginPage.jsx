@@ -80,7 +80,7 @@ export function LoginPage({ onLogin }) {
               ✓
             </div>
             <h2
-              className="mb-3 font-[Georgia,_'Times_New_Roman',_serif] text-2xl text-[#6a0205]"
+              className="mb-3 font-semibold text-2xl text-[#6a0205]"
               id="registration-success-title"
             >
               Chúc mừng bạn!

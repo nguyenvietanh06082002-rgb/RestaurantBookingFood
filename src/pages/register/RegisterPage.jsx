@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { ROUTES } from "@/constants";
 import { registerUser } from "@/features/auth";
+import loginBg from "../../assets/images/loginbg.png";
 import "./RegisterPage.css";
 
 export function RegisterPage() {
@@ -48,13 +49,12 @@ export function RegisterPage() {
   return (
     <section className="register-page bg-[#fbf3ef] px-[5%] py-8">
       <div className="font-semibold register-card mx-auto grid max-w-[1120px] grid-cols-[0.9fr_1.1fr] overflow-hidden rounded-lg bg-white shadow-[0_12px_30px_rgb(40_25_20_/_12%)]">
-        <aside
-          className="register-promo flex min-h-[640px] flex-col justify-between p-12 text-white"
-          style={{
-            background:
-              'linear-gradient(rgba(35, 31, 28, 0.72), rgba(35, 31, 28, 0.86)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCWSVowTAoV_2U4AEtFZ6x2TMjUE-dyHwnmpIADdaW92lJycDTKrd-pSAwKDxKPbyW58nFS7eTWrPqF2IBISd6Lejz5mW45kJIfG3nk2-8jgp7smkPxm5ao37f-218ypwIBxDhUwrij0Rfn_Xb41Mctheu0m4ZsnxnhVvIgQroYF6JRleImH4VvjQNl8Twc-qEm7oxfE2So_ZheCjv_18dWrQycFMphhqXiOnIIuW0") center / cover',
-          }}
-        >
+        <aside className="register-promo flex min-h-[640px] flex-col justify-between p-12 text-white">
+          <img
+            src={loginBg}
+            alt="Login Background"
+            className="linear-gradient(rgba(35, 31, 28, 0.72), rgba(35, 31, 28, 0.82))"
+          />
           <span className="register-promo__eyebrow text-[11px] font-bold tracking-[0.14em] text-[#9c7640]">
             PARTY BOYS
           </span>
@@ -75,7 +75,7 @@ export function RegisterPage() {
           <p className="register-panel__eyebrow text-[11px] font-bold tracking-[0.14em] text-[#9c7640]">
             GIA NHẬP HỘI VIÊN
           </p>
-          <h2 className="mb-[6px] mt-[10px] font-[Georgia,_'Times_New_Roman',_serif] text-[30px] text-[#302722]">
+          <h2 className="mb-[6px] mt-[10px] font-semibold text-[30px] text-[#302722]">
             Tạo Tài Khoản
           </h2>
           <p className="register-panel__intro mb-6 text-[14px] text-[#766761]">

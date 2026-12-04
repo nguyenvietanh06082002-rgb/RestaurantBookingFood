@@ -61,9 +61,13 @@ export function Header({ user, onLogout }) {
             >
               Trang chủ
             </Link>
-            <p className="shrink-0 whitespace-nowrap cursor-pointer text-[#58413E] font-semibold text-base relative transition duration-300 after:absolute after:left-0 after:bottom-[-6px] after:w-0 after:h-[1px] after:bg-[#58413E] after:transition-all after:duration-300 hover:after:w-full">
+            <Link
+              to={ROUTES.ABOUT}
+              onClick={() => setMobileMenuOpen(false)}
+              className="shrink-0 whitespace-nowrap cursor-pointer text-[#58413E] font-semibold text-base relative transition duration-300 after:absolute after:left-0 after:bottom-[-6px] after:w-0 after:h-[1px] after:bg-[#58413E] after:transition-all after:duration-300 hover:after:w-full"
+            >
               Giới thiệu
-            </p>
+            </Link>
             <Link
               to={ROUTES.PRODUCTS}
               onClick={() => setMobileMenuOpen(false)}
@@ -78,15 +82,20 @@ export function Header({ user, onLogout }) {
             >
               Không gian
             </Link>
-            <p className="shrink-0 whitespace-nowrap cursor-pointer text-[#58413E] font-semibold text-base relative transition duration-300 after:absolute after:left-0 after:bottom-[-6px] after:w-0 after:h-[1px] after:bg-[#58413E] after:transition-all after:duration-300 hover:after:w-full">
+            <Link
+              to={ROUTES.REVIEWS}
+              onClick={() => setMobileMenuOpen(false)}
+              className="shrink-0 whitespace-nowrap cursor-pointer text-[#58413E] font-semibold text-base relative transition duration-300 after:absolute after:left-0 after:bottom-[-6px] after:w-0 after:h-[1px] after:bg-[#58413E] after:transition-all after:duration-300 hover:after:w-full"
+            >
               Đánh giá
-            </p>
-            <p className="shrink-0 whitespace-nowrap cursor-pointer text-[#58413E] font-semibold text-base relative transition duration-300 after:absolute after:left-0 after:bottom-[-6px] after:w-0 after:h-[1px] after:bg-[#58413E] after:transition-all after:duration-300 hover:after:w-full">
+            </Link>
+            <Link
+              to={ROUTES.NEWS}
+              onClick={() => setMobileMenuOpen(false)}
+              className="shrink-0 whitespace-nowrap cursor-pointer text-[#58413E] font-semibold text-base relative transition duration-300 after:absolute after:left-0 after:bottom-[-6px] after:w-0 after:h-[1px] after:bg-[#58413E] after:transition-all after:duration-300 hover:after:w-full"
+            >
               Tin tức
-            </p>
-            <p className="shrink-0 whitespace-nowrap cursor-pointer text-[#58413E] font-semibold text-base relative transition duration-300 after:absolute after:left-0 after:bottom-[-6px] after:w-0 after:h-[1px] after:bg-[#58413E] after:transition-all after:duration-300 hover:after:w-full">
-              Liên hệ
-            </p>
+            </Link>
           </nav>
 
           <div className="flex flex-col items-start gap-3 xl:flex-row xl:items-center">

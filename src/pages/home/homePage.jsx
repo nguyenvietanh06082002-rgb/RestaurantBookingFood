@@ -43,11 +43,11 @@ export function HomePage() {
       <main className="w-full bg-[#FFF8F4]">
         {/* HERO BANNER */}
         <section className="relative w-full home-hero flex items-center justify-center overflow-hidden bg-[#33302C]">
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: `url(${banquetHall})`,
-            }}
+          <div className="absolute inset-0 bg-cover bg-center" />
+          <img
+            src={banquetHall}
+            alt="Không gian nhà hàng Party Boys"
+            className="h-80 w-full rounded-lg object-cover"
           />
 
           <div className="absolute inset-0 bg-gradient-to-t from-[#33302C] via-[#33302C]/70 to-[#33302C]/50" />

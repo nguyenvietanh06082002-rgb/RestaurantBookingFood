@@ -1,5 +1,8 @@
 export const ROUTES = {
     HOME: "/home", // trang chủ
+    ABOUT: "/about", //giới thiệu
+    REVIEWS: "/reviews", //đánh giá
+    NEWS: "/news", // tin tức
     LOGIN: "/login", // trang đăng nhập
     REGISTER: "/register", // trang đăng ký
     PROFILE: "/my-profile", // trang cá nhân (cần ĐĂNG NHẬP)
