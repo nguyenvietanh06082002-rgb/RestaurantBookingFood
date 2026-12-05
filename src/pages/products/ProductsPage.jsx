@@ -2,6 +2,7 @@ import { useState } from "react";
 import { categories } from "../../hooks/data/foods";
 import { addDishToDraft } from "@/features/reservation/reservationDraft";
 import { useLocation, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { ROUTES } from "@/constants";
 import findIcon from "../../assets/images/find.png";
 import gridIcon from "../../assets/images/grid.png";
@@ -120,6 +121,15 @@ export default function ProductsPage({ user }) {
           >
             <img src={listIcon} alt="" aria-hidden="true" className="h-5 w-5" />
           </button>
+        </div>
+
+        <div className="mb-5 flex justify-end">
+          <Link
+            to={ROUTES.RESERVATION}
+            className="text-sm text-[#6A0205] font-semibold hover:underline"
+          >
+            Quay lại đặt bàn →
+          </Link>
         </div>
 
         {filteredCategories.map((category) => (

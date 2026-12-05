@@ -25,12 +25,12 @@ const averageRating = (
 
 export function ReviewsPage() {
   return (
-    <main className="min-h-screen bg-[#FFF8F4] px-4 py-16 text-[#58413E]">
+    <main className="min-h-screen bg-[#FFF8F4] px-4 py-10 text-[#58413E] sm:py-12 md:py-16">
       <header className="mx-auto mb-10 max-w-7xl text-center">
         <p className="mb-2 text-sm uppercase tracking-widest text-[#7D562D]">
           Party Boys
         </p>
-        <h1 className="font-semibold text-4xl text-[#6A0205]">
+        <h1 className="font-semibold text-3xl text-[#6A0205] sm:text-4xl">
           Khách hàng nói gì về chúng tôi
         </h1>
         <p className="mt-4">
@@ -41,10 +41,10 @@ export function ReviewsPage() {
 
       <section
         aria-label="Danh sách đánh giá của khách hàng"
-        className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2 lg:grid-cols-3"
+        className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
       >
         {reviews.map((review) => (
-          <article key={review.id} className="rounded-lg bg-white p-6 shadow-sm">
+          <article key={review.id} className="rounded-lg bg-white p-4 shadow-sm sm:p-6">
             <h2 className="font-semibold text-[#6A0205]">{review.name}</h2>
             <span
               role="img"

@@ -4,17 +4,13 @@ import human from "../../assets/images/human.png";
 import openMenuIcon from "../../assets/images/openmenu.png";
 import { Link } from "react-router";
 import { ROUTES } from "@/constants";
-import { ROLES } from "@/features/auth";
 
 export function Header({ user, onLogout }) {
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const accountRoute =
-    user?.role === ROLES.ADMIN ? ROUTES.ADMIN : ROUTES.PROFILE;
-
   return (
-    <header className="w-full bg-white border-t-4 border-[#3B2923]">
+    <header className="sticky top-0 z-50 w-full border-t-4 border-[#3B2923] bg-white shadow-sm">
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 py-2 px-4">
         <div className="flex shrink-0 items-center gap-2">
           <img
@@ -108,62 +104,51 @@ export function Header({ user, onLogout }) {
             </Link>
 
             {user ? (
-              user.role === ROLES.ADMIN ? (
-                <div className="relative">
-                  <button
-                    type="button"
-                    aria-label="Mở menu tài khoản"
-                    aria-haspopup="menu"
-                    aria-expanded={accountMenuOpen}
-                    onClick={() => setAccountMenuOpen((open) => !open)}
-                    className="bg-[#6A0205] text-white rounded-full w-9 h-9 flex items-center justify-center"
-                  >
-                    <img src={human} alt="" className="w-[12px] h-[12px]" />
-                  </button>
-
-                  {accountMenuOpen && (
-                    <div
-                      role="menu"
-                      className="absolute left-0 top-full z-50 mt-2 w-48 rounded bg-black py-1 shadow-lg xl:left-auto xl:right-0"
-                    >
-                      <Link
-                        to={ROUTES.PROFILE}
-                        role="menuitem"
-                        onClick={() => {
-                          setAccountMenuOpen(false);
-                          setMobileMenuOpen(false);
-                        }}
-                        className="block px-4 py-2 text-sm text-[#ea3535] hover:bg-[#FFF9F5]"
-                      >
-                        Thông tin cá nhân
-                      </Link>
-
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setAccountMenuOpen(false);
-                          setMobileMenuOpen(false);
-                          onLogout();
-                        }}
-                        className="block w-full px-4 py-2 text-left text-sm text-[#ea3535] hover:bg-[#FFF9F5]"
-                      >
-                        Đăng xuất
-                      </button>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <Link
-                  to={accountRoute}
-                  aria-label="Trang tài khoản"
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-label="Mở menu tài khoản"
+                  aria-haspopup="menu"
+                  aria-expanded={accountMenuOpen}
                   title={user.name}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => setAccountMenuOpen((open) => !open)}
                   className="bg-[#6A0205] text-white rounded-full w-9 h-9 flex items-center justify-center"
                 >
                   <img src={human} alt="" className="w-[12px] h-[12px]" />
-                </Link>
-              )
+                </button>
+
+                {accountMenuOpen && (
+                  <div
+                    role="menu"
+                    className="absolute left-0 top-full z-50 mt-2 w-48 rounded bg-black py-1 shadow-lg xl:left-auto xl:right-0"
+                  >
+                    <Link
+                      to={ROUTES.PROFILE}
+                      role="menuitem"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        setMobileMenuOpen(false);
+                      }}
+                      className="block px-4 py-2 text-sm text-[#ea3535] hover:bg-[#FFF9F5]"
+                    >
+                      Thông tin cá nhân
+                    </Link>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        setMobileMenuOpen(false);
+                        onLogout();
+                      }}
+                      className="block w-full px-4 py-2 text-left text-sm text-[#ea3535] hover:bg-[#FFF9F5]"
+                    >
+                      Đăng xuất
+                    </button>
+                  </div>
+                )}
+              </div>
             ) : (
               <Link
                 to={ROUTES.LOGIN}

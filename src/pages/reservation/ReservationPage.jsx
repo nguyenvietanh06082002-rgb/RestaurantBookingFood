@@ -32,6 +32,13 @@ export default function ReservationPage() {
     setDraft(removeSpaceFromDraft());
   };
 
+  const subtotal = draft.menuItems.reduce(
+    (total, item) => total + getPriceValue(item.price) * (item.quantity || 1),
+    0,
+  );
+
+  const deposit = Math.round(subtotal * 0.1);
+
   return (
     <main className="reservation-page min-h-screen bg-[#FFF8F4] px-4 py-10">
       <div className="mx-auto max-w-6xl">
@@ -46,6 +53,14 @@ export default function ReservationPage() {
             Xem lại không gian và món ăn bạn đã chọn trước khi tiếp tục.
           </p>
         </header>
+
+        <div
+          role="note"
+          className="mb-5 rounded-xl border border-[#E6C280] bg-[#FFF8E8] px-5 py-4 text-center text-sm leading-6 text-[#6A0205]"
+        >
+          <strong>Lưu ý:</strong> Quý khách xin vui lòng đặt cọc trước 10% chi
+          phí bàn tiệc.
+        </div>
 
         <div className="reservation-steps mb-8 grid grid-cols-3 gap-2 rounded-2xl border border-[#EEE2D8] bg-white p-4 text-center text-xs">
           <div className="font-semibold text-[#6A0205]">1. Chọn không gian</div>
@@ -219,10 +234,12 @@ export default function ReservationPage() {
                   {draft.space?.name || "Chưa chọn"}
                 </span>
               </div>
+              
               <div className="flex justify-between gap-4">
                 <span className="text-white/75">Số loại món</span>
                 <span className="font-medium">{draft.menuItems.length}</span>
               </div>
+
               <div className="flex justify-between gap-4">
                 <span className="text-white/75">Tổng số món</span>
                 <span className="font-medium">
@@ -231,19 +248,20 @@ export default function ReservationPage() {
                     0,
                   )}
                 </span>
-                <div className="flex justify-between gap-4 border-t border-white/20 pt-4 text-base">
-                  <span className="font-semibold">Tạm tính</span>
-                  <span className="font-bold text-[#E6C280]">
-                    {formatPrice(
-                      draft.menuItems.reduce(
-                        (total, item) =>
-                          total +
-                          getPriceValue(item.price) * (item.quantity || 1),
-                        0,
-                      ),
-                    )}
-                  </span>
-                </div>
+              </div>
+
+              <div className="flex justify-between gap-4 border-t border-white/20 pt-4 text-base">
+                <span className="font-semibold">Tạm tính</span>
+                <span className="font-bold text-[#E6C280]">
+                  {formatPrice(subtotal)}
+                </span>
+              </div>
+
+              <div className="flex justify-between gap-4 border-t border-white/10 pt-4 text-base">
+                <span className="font-semibold">Chi phí đặt cọc</span>
+                <span className="font-bold text-[#E6C280]">
+                  {formatPrice(deposit)}
+                </span>
               </div>
             </div>
 

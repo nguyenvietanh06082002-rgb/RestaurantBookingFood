@@ -1,9 +1,10 @@
+import { selectSpaceInDraft } from "@/features/reservation/reservationDraft";
+import { useLocation, useNavigate } from "react-router";
+import { Link } from "react-router";
+import { ROUTES } from "@/constants";
 import banquetHall from "../../assets/images/banquet-hall.png";
 import bar from "../../assets/images/bar.png";
 import cool from "../../assets/images/cool.png";
-import { selectSpaceInDraft } from "@/features/reservation/reservationDraft";
-import { useLocation, useNavigate } from "react-router";
-import { ROUTES } from "@/constants";
 import "./SpacesPage.css";
 
 const spaces = [
@@ -41,7 +42,7 @@ export default function SpacesPage({ user }) {
 
     selectSpaceInDraft(space);
   };
-  
+
   return (
     <main className="spaces-page min-h-screen bg-[#FFF8F4]">
       <div className="mx-auto max-w-7xl">
@@ -59,7 +60,14 @@ export default function SpacesPage({ user }) {
             dùng bữa và tổ chức tiệc.
           </p>
         </header>
-
+        <div className="mb-5 flex justify-end">
+          <Link
+            to={ROUTES.RESERVATION}
+            className="text-sm text-[#6A0205] font-semibold hover:underline"
+          >
+            Quay lại đặt bàn →
+          </Link>
+        </div>
         <section
           aria-label="Các khu vực trong nhà hàng"
           className="spaces-grid"

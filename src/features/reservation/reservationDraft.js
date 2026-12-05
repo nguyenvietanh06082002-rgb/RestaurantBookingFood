@@ -24,6 +24,13 @@ function saveReservationDraft(draft) {
   return draft;
 }
 
+export function clearReservationDraft() {
+  return saveReservationDraft({
+    menuItems: [],
+    space: null,
+  });
+}
+
 export function addDishToDraft(dish) {
   const draft = getReservationDraft();
   const alreadyAdded = draft.menuItems.some(

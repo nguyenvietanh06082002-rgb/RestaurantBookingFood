@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { Routes, Route, useNavigate, useLocation } from "react-router";
+import { Routes, Route, useNavigate, useLocation, Navigate } from "react-router";
 import { ROUTES } from "@/constants";
 import { ROLES, ProtectedRoute, logout, getCurrentUser } from "@/features/auth";
-import { Header } from "@/components/layout";
+import { MainLayout } from "@/components/layout";
 import { BackToTop } from "@/components/common/Button";
 import { HomePage } from "@/pages/home";
 import { AboutPage } from "@/pages/about";
@@ -39,49 +39,57 @@ export default function App() {
 
   return (
     <>
-      <Header user={user} onLogout={handleLogout} />
       <Routes>
-        <Route path={ROUTES.HOME} element={<HomePage />} />
-        <Route path={ROUTES.ABOUT} element={<AboutPage />} />
-        <Route path={ROUTES.PRODUCTS} element={<ProductsPage user={user} />} />
-        <Route path={ROUTES.SPACES} element={<SpacesPage user={user} />} />
-        <Route
-          path={ROUTES.RESERVATION}
-          element={
-            <ProtectedRoute user={user}>
-              <ReservationPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path={ROUTES.PAYMENT}
-          element={
-            <ProtectedRoute user={user}>
-              <PaymentPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route path={ROUTES.REVIEWS} element={<ReviewsPage />} />
-        <Route path={ROUTES.NEWS} element={<NewsPage />} />
-        <Route path={ROUTES.LOGIN} element={<LoginPage onLogin={setUser} />} />
-        <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
-        <Route
-          path={ROUTES.PROFILE}
-          element={
-            <ProtectedRoute user={user}>
-              <ProfilePage user={user} onLogout={handleLogout} />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path={ROUTES.ADMIN}
-          element={
-            <ProtectedRoute user={user} allowedRoles={[ROLES.ADMIN]}>
-              <AdminPage onLogout={handleLogout} />
-            </ProtectedRoute>
-          }
-        />
-        <Route path={ROUTES.FORBIDDEN} element={<ForbiddenPage />} />
+        <Route element={<MainLayout user={user} onLogout={handleLogout} />}>
+          <Route path={ROUTES.HOME} element={<HomePage />} />
+          <Route path={ROUTES.ABOUT} element={<AboutPage />} />
+          <Route
+            path={ROUTES.PRODUCTS}
+            element={<ProductsPage user={user} />}
+          />
+          <Route path={ROUTES.SPACES} element={<SpacesPage user={user} />} />
+          <Route
+            path={ROUTES.RESERVATION}
+            element={
+              <ProtectedRoute user={user}>
+                <ReservationPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTES.PAYMENT}
+            element={
+              <ProtectedRoute user={user}>
+                <PaymentPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route path={ROUTES.REVIEWS} element={<ReviewsPage />} />
+          <Route path={ROUTES.NEWS} element={<NewsPage />} />
+          <Route
+            path={ROUTES.LOGIN}
+            element={<LoginPage onLogin={setUser} />}
+          />
+          <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+          <Route
+            path={ROUTES.PROFILE}
+            element={
+              <ProtectedRoute user={user}>
+                <ProfilePage user={user} onLogout={handleLogout} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path={ROUTES.ADMIN}
+            element={
+              <ProtectedRoute user={user} allowedRoles={[ROLES.ADMIN]}>
+                <AdminPage onLogout={handleLogout} />
+              </ProtectedRoute>
+            }
+          />
+          <Route path={ROUTES.FORBIDDEN} element={<ForbiddenPage />} />
+        </Route>
+        <Route path="/" element={<Navigate to={ROUTES.HOME} replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       {(location.pathname === ROUTES.HOME ||

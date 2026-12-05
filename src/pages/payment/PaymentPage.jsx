@@ -1,7 +1,10 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { ROUTES } from "@/constants";
-import { getReservationDraft } from "@/features/reservation/reservationDraft";
+import {
+  clearReservationDraft,
+  getReservationDraft,
+} from "@/features/reservation/reservationDraft";
 import "./PaymentPage.css";
 
 function getPriceValue(price) {
@@ -13,13 +16,16 @@ function formatPrice(value) {
 }
 
 export default function PaymentPage() {
+  const navigate = useNavigate();
   const [draft] = useState(getReservationDraft);
   const [dialog, setDialog] = useState(null);
-  const total = draft.menuItems.reduce(
+  const subtotal = draft.menuItems.reduce(
     (sum, item) =>
       sum + getPriceValue(item.price) * (Number(item.quantity) || 1),
     0,
   );
+
+  const total = Math.round(subtotal * 0.1);
   const canPay = Boolean(draft.space) && draft.menuItems.length > 0;
 
   return (
@@ -131,7 +137,7 @@ export default function PaymentPage() {
                 Chi tiết thanh toán
               </p>
               <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/20 pt-5">
-                <span className="text-sm text-white/80">Tổng cộng</span>
+                <span className="text-sm text-white/80">Tổng cộng đặt cọc</span>
                 <span className="text-xl font-bold text-[#E6C280]">
                   {formatPrice(total)}
                 </span>
@@ -173,7 +179,7 @@ export default function PaymentPage() {
                   Xác nhận thanh toán?
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-[#756860]">
-                  Bạn xác nhận thanh toán{" "}
+                  Bạn xác nhận thanh toán đặt cọc{" "}
                   <strong className="text-[#6A0205]">
                     {formatPrice(total)}
                   </strong>{" "}
@@ -213,7 +219,11 @@ export default function PaymentPage() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => setDialog(null)}
+                  onClick={() => {
+                    clearReservationDraft();
+                    setDialog(null);
+                    navigate(ROUTES.RESERVATION);
+                  }}
                   className="mt-6 w-full rounded-xl bg-[#6A0205] px-5 py-3 text-sm font-semibold text-white hover:bg-[#8B1E19]"
                 >
                   Hoàn tất

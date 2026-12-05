@@ -6,10 +6,6 @@ import { categories } from "../../hooks/data/foods";
 import banquetHall from "../../assets/images/banquet-hall.png";
 import right from "../../assets/images/right.png";
 import tick from "../../assets/images/tick.png";
-import location from "../../assets/images/location.png";
-import email from "../../assets/images/email.png";
-import phone from "../../assets/images/phone.png";
-import time from "../../assets/images/time.png";
 import bar from "../../assets/images/bar.png";
 import cool from "../../assets/images/cool.png";
 import "./HomePage.css";
@@ -40,14 +36,13 @@ export function HomePage() {
 
   return (
     <>
-      <main className="w-full bg-[#FFF8F4]">
+      <div className="w-full bg-[#FFF8F4]">
         {/* HERO BANNER */}
         <section className="relative w-full home-hero flex items-center justify-center overflow-hidden bg-[#33302C]">
-          <div className="absolute inset-0 bg-cover bg-center" />
           <img
             src={banquetHall}
             alt="Không gian nhà hàng Party Boys"
-            className="h-80 w-full rounded-lg object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
 
           <div className="absolute inset-0 bg-gradient-to-t from-[#33302C] via-[#33302C]/70 to-[#33302C]/50" />
@@ -301,134 +296,7 @@ export function HomePage() {
             </div>
           </div>
         </section>
-      </main>
-
-      {/* FOOTER */}
-      <footer className="home-footer w-full bg-[#FAF2ED] text-[#58413E]">
-        <div className="home-footer__inner mx-auto max-w-7xl">
-          <div className="home-footer__grid">
-            {/* BRAND */}
-            <div className="flex flex-col gap-5">
-              <div>
-                <h3 className="font-serif text-2xl text-[#6A0205] tracking-widest font-semibold">
-                  PARTY BOYS
-                </h3>
-
-                <span className="text-[10px] uppercase tracking-widest text-[#7D562D]">
-                  Fine Dining & Grill
-                </span>
-              </div>
-
-              <p className="text-sm leading-relaxed">
-                Nơi bạn sống và trải nghiệm kỉ niệm đáng nhớ
-              </p>
-            </div>
-
-            {/* CONTACT */}
-            <div className="flex flex-col gap-5">
-              <h4 className="font-semibold text-[#1E1B18]">
-                Thông Tin & Giờ Mở Cửa
-              </h4>
-
-              <div className="flex flex-col gap-3 text-sm">
-                <p className="flex items-center gap-2">
-                  {" "}
-                  <img src={time} alt="logoTime" className="w-3 h-3 " /> Thứ 2 -
-                  Chủ Nhật: 10:30 - 22:30
-                </p>
-                <p className="flex items-center gap-2">
-                  {" "}
-                  <img src={location} alt="logoLocation" className="w-3 h-3 " />
-                  Số 80 Đinh Công Tráng, phường Tân Định, Quận 1, Thành phố Hồ
-                  Chí Minh
-                </p>
-                <p className="flex items-center gap-2">
-                  {" "}
-                  <img src={phone} alt="logoPhone" className="w-3 h-3 " />{" "}
-                  Hotline: 087 5535 421
-                </p>
-                <p className="flex items-center gap-2">
-                  {" "}
-                  <img src={email} alt="logoEmail" className="w-3 h-3 " />{" "}
-                  restau@partyboys.vn
-                </p>
-              </div>
-            </div>
-
-            {/* LINKS */}
-            <div className="flex flex-col gap-5">
-              <h4 className="font-semibold text-[#1E1B18]">Khám Phá</h4>
-
-              <nav className="flex flex-col gap-3 text-sm">
-                <a href="#about" className="hover:text-[#6A0205] transition">
-                  Về Party Boys
-                </a>
-
-                <a
-                  href="#signature-menu"
-                  className="hover:text-[#6A0205] transition"
-                >
-                  Thực đơn Party
-                </a>
-
-                <a href="#spaces" className="hover:text-[#6A0205] transition">
-                  Không gian & Phòng VIP
-                </a>
-
-                <a
-                  href="#reservation"
-                  className="hover:text-[#6A0205] transition"
-                >
-                  Đặt bàn
-                </a>
-              </nav>
-            </div>
-
-            {/* NEWSLETTER */}
-            <div className="flex flex-col gap-5">
-              <h4 className="font-semibold text-[#1E1B18]">
-                Bản Tin Đặc Quyền
-              </h4>
-
-              <p className="text-sm leading-relaxed">
-                Chương trình khuyến mãi mùa tới
-              </p>
-
-              <form
-                className="flex flex-col gap-3"
-                onSubmit={(e) => e.preventDefault()}
-              >
-                <input
-                  type="email"
-                  placeholder="Địa chỉ email của quý khách..."
-                  className="w-full px-4 py-3 rounded bg-white text-sm outline-none focus:ring-1 focus:ring-[#6A0205]"
-                />
-
-                <button
-                  type="submit"
-                  className="w-full py-3 bg-[#8B1E19] text-white text-sm font-semibold rounded uppercase tracking-wider hover:bg-[#6A0205] transition"
-                >
-                  Đăng Ký Thành Viên
-                </button>
-              </form>
-            </div>
-          </div>
-
-          <div className="home-footer__bottom">
-            <p>© 2025 PARTY BOYS - Fine Dining & Grill. All rights reserved.</p>
-
-            <div className="home-footer__legal">
-              <a href="#privacy" className="hover:text-[#6A0205]">
-                Chính sách bảo mật
-              </a>
-
-              <a href="#terms" className="hover:text-[#6A0205]">
-                Điều khoản dịch vụ
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      </div>
     </>
   );
 }
