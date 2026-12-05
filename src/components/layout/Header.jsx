@@ -10,7 +10,7 @@ export function Header({ user, onLogout }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-t-4 border-[#3B2923] bg-white shadow-sm">
+    <header className="sticky top-0 z-50 w-full bg-white shadow-sm">
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 py-2 px-4">
         <div className="flex shrink-0 items-center gap-2">
           <img
