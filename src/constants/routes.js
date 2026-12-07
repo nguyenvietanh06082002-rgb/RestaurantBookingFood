@@ -9,7 +9,7 @@ export const ROUTES = {
     PROFILE_POSTS: "/my-profile/my-posts", // route con của trang cá nhân
     PROFILE_INFO: "/my-profile/information", // route con của trang cá nhân
     PRODUCTS: "/products", // danh sách sản phẩm
-    PRODUCT_DETAIL: ":id", // ":id" là THAM SỐ, ví dụ /products/1, /products/2...
+    PRODUCT_DETAIL: "/products/:id", // chi tiết sản phẩm 
     SPACES: "/spaces", // không gian nơi đặt bàn
     RESERVATION: "/reservation", // đặt bàn
     PAYMENT: "/payment", // thanh toán

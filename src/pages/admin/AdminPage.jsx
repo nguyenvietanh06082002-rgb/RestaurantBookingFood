@@ -19,7 +19,7 @@ const adminSections = [
   },
   {
     label: "Information",
-    description: "Xem và cập nhật thông tin nhà hàng.",
+    description: "Xem thông tin thành viên đã đăng ký.",
     icon: informationIcon,
   },
   {

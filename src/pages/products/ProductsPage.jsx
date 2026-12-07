@@ -50,7 +50,9 @@ export default function ProductsPage({ user }) {
           <p className="mb-2 text-sm uppercase tracking-widest text-[#7D562D]">
             Party Boys
           </p>
-          <h1 className="products-title font-semibold text-[#6A0205]">Thực đơn</h1>
+          <h1 className="products-title font-semibold text-[#6A0205]">
+            Thực đơn
+          </h1>
           <p className="mx-auto mt-3 max-w-2xl text-[#58413E]">
             Khám phá các món ăn và đồ uống của nhà hàng.
           </p>
@@ -189,6 +191,12 @@ export default function ProductsPage({ user }) {
                     <p className="mt-4 border-t border-[#EEE7E1] pt-3 text-xs text-[#7D562D]">
                       Đồ uống đi kèm: {dish.wine}
                     </p>
+                    <Link
+                      to={ROUTES.PRODUCT_DETAIL.replace(":id", String(dish.id))}
+                      className="mt-5 inline-block font-semibold text-[#6A0205] hover:underline"
+                    >
+                      Xem chi tiết →
+                    </Link>
                   </div>
                 </article>
               ))}

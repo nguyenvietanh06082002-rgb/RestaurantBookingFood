@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { Routes, Route, useNavigate, useLocation, Navigate } from "react-router";
+import {
+  Routes,
+  Route,
+  useNavigate,
+  useLocation,
+  Navigate,
+} from "react-router";
 import { ROUTES } from "@/constants";
 import { ROLES, ProtectedRoute, logout, getCurrentUser } from "@/features/auth";
 import { MainLayout } from "@/components/layout";
@@ -14,6 +20,7 @@ import { ProfilePage } from "@/pages/profile";
 import { AdminPage } from "@/pages/admin";
 import { ForbiddenPage, NotFoundPage } from "@/pages/errors";
 import ProductsPage from "@/pages/products/ProductsPage";
+import ProductDetailPage from "@/pages/products/ProductDetailPage";
 import SpacesPage from "@/pages/spaces/SpacesPage";
 import ReservationPage from "@/pages/reservation/ReservationPage";
 import PaymentPage from "@/pages/payment/PaymentPage";
@@ -47,6 +54,7 @@ export default function App() {
             path={ROUTES.PRODUCTS}
             element={<ProductsPage user={user} />}
           />
+          <Route path={ROUTES.PRODUCT_DETAIL} element={<ProductDetailPage />} />
           <Route path={ROUTES.SPACES} element={<SpacesPage user={user} />} />
           <Route
             path={ROUTES.RESERVATION}
